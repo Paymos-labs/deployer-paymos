@@ -1,0 +1,47 @@
+{
+    "name": "paymos/deployer-paymos",
+    "description": "Deployer v8 contrib recipe for verifying Paymos API credentials, project access, and merchant webhook signature handling during PHP deployments.",
+    "type": "library",
+    "license": "MIT",
+    "homepage": "https://paymos.io/docs/overview",
+    "keywords": [
+        "deployer",
+        "deployer-recipe",
+        "paymos",
+        "payments",
+        "crypto",
+        "webhooks",
+        "deployment"
+    ],
+    "authors": [
+        {
+            "name": "Alex Volkov",
+            "email": "alex@paymos.io",
+            "homepage": "https://paymos.io"
+        }
+    ],
+    "support": {
+        "docs": "https://paymos.io/docs/overview",
+        "email": "support@paymos.io",
+        "source": "https://github.com/Paymos-labs/deployer-paymos",
+        "issues": "https://github.com/Paymos-labs/deployer-paymos/issues"
+    },
+    "require": {
+        "php": "^8.3",
+        "ext-curl": "*",
+        "ext-json": "*"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.5 || ^12.0"
+    },
+    "suggest": {
+        "deployer/deployer": "Install Deployer v8 to execute contrib/paymos.php tasks in your deployment pipeline."
+    },
+    "scripts": {
+        "test": "phpunit",
+        "lint": "php -l contrib/paymos.php"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}
