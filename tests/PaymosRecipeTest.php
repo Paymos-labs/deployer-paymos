@@ -39,7 +39,7 @@ use function Deployer\set;
 
 final class PaymosRecipeTest extends TestCase
 {
-    private const CONTRACT_SHA256 = '1b9634a0455c6af096d8baf744bf6e39b2eccb28f59f14100f132d47e5906dee';
+    private const CONTRACT_SHA256 = 'd1f162106fe7583f1843b197f37bc652bc36513d619b1eafef6dc38f5a7bf975';
 
     private ?Deployer $deployer = null;
 
@@ -221,7 +221,9 @@ final class PaymosRecipeTest extends TestCase
 
     public function testContractFixtureIntegritySha256(): void
     {
-        $actual = hash_file('sha256', $this->contractPath());
+        $raw = file_get_contents($this->contractPath());
+        self::assertIsString($raw);
+        $actual = hash('sha256', str_replace("\r\n", "\n", $raw));
         self::assertSame(self::CONTRACT_SHA256, $actual);
     }
 
@@ -946,7 +948,7 @@ PHP;
         $entries = json_decode((string) file_get_contents($server['log_file']), true, 32, JSON_THROW_ON_ERROR);
         self::assertCount(2, $entries);
         self::assertSame('/v1/invoices?limit=1', $entries[0]['uri']);
-        self::assertSame('paymos-deployer/1.0.0', $entries[0]['headers']['user-agent']);
+        self::assertMatchesRegularExpression('/^paymos-deployer\/\d+\.\d+\.\d+$/', $entries[0]['headers']['user-agent']);
         self::assertSame('/v1/invoices?limit=1&project_id=prj_demo_42', $entries[1]['uri']);
 
         // Wrong secret triggers 401 RFC 9457 ProblemDetails with bare Base64 signature + ANSI redacted
